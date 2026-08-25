@@ -78,13 +78,13 @@ export const projects = [
   },
   {
     title: 'Pac-Man — A* Pathfinding Ghost AI',
-    description: 'Classic Pac-Man in Python/pygame where the ghost AI runs on A* pathfinding over a binary-heap priority queue built from scratch, with a WebAssembly browser build.',
+    description: 'Added A* pathfinding on top of an existing Pac-Man codebase: a binary-heap priority queue built from scratch, a Dijkstra-to-A* pathfinding module, and a live benchmark comparing it against straight-line ghost targeting.',
     github: 'https://github.com/mikeandrusyak/ealg-pacman',
     slug: 'ealg-pacman',
     liveUrl: 'https://mikeandrusyak.github.io/ealg-pacman/',
     embedUrl: '/api/projects/remote?url=https%3A%2F%2Fmikeandrusyak.github.io%2Fealg-pacman%2F',
     href: '/projects/ealg-pacman',
-    tags: ['Python', 'Pygame', 'Data Structures & Algorithms', 'A* Pathfinding', 'WebAssembly', 'Game Development', 'Unit Testing'],
+    tags: ['Python', 'Data Structures & Algorithms', 'A* Pathfinding', 'Algorithm Benchmarking', 'Unit Testing'],
     featured: false,
   },
   {
@@ -100,7 +100,7 @@ export const projects = [
   },
   {
     title: 'Sleep & Environment Dashboard',
-    description: 'Interactive sleep analysis dashboard combining Oura Ring, Apple Watch, and ThingSpeak bedroom sensor data, with a Plotly Dash app and a static export for GitHub Pages.',
+    description: 'Interactive sleep analysis dashboard built with Plotly Dash and Flask, combining Oura Ring, Apple Watch, and ThingSpeak bedroom sensor data with SQLite-backed storage.',
     github: 'https://github.com/mikeandrusyak/sleep-dashboard',
     slug: 'sleep-dashboard',
     liveUrl: 'https://mikeandrusyak.github.io/sleep-dashboard/',
