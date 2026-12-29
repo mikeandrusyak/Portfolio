@@ -2,6 +2,8 @@ export const cvConfig = {
   name: "Mykhailo Andrusiak",
   title: "DevOps Engineer",
   location: "Wittnau, Switzerland",
+  // File in public/. Set to "" for a CV without a photo.
+  photo: "/photo.jpg",
   summary:
     "DevOps engineer with 3 years of CI/CD experience at ABB, currently studying Data Science at FHNW. Moved pull request pipelines and a release pipeline from Jenkins to Azure DevOps and automated testing on emulators and hardware.",
   contact: {

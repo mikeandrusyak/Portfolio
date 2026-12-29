@@ -81,6 +81,16 @@ export default function Home() {
         {/* Sidebar */}
         <aside className="flex flex-col justify-between w-full md:w-1/2 md:flex-none px-6 md:px-20 py-8 md:py-16 z-10 md:sticky md:top-0 md:h-screen">
           <div>
+            <motion.img
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              src="/avatar.jpg"
+              alt="Mykhailo Andrusiak"
+              width={112}
+              height={112}
+              className="w-28 h-28 rounded-full object-cover border-2 border-sunset-peach/40 mb-5"
+            />
             <motion.h1
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}

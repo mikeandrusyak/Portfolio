@@ -1,7 +1,6 @@
 import Head from 'next/head';
 import { experience } from '../data/experience';
 import { cvConfig } from '../data/cv';
-import { QRCode } from '../components/cv/QRCode';
 import { Mail, Phone, Globe, Github, Linkedin, Printer, MapPin } from 'lucide-react';
 
 const ACCENT = '#c0392b';
@@ -50,10 +49,17 @@ export default function CV() {
                 </p>
               </div>
 
-              {/* Right: QR codes */}
-              <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start', flexShrink: 0 }}>
-                <QRCode value={cvConfig.contact.website} label="Website" size={60} />
-              </div>
+              {/* Right: photo */}
+              {cvConfig.photo && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={cvConfig.photo}
+                  alt={cvConfig.name}
+                  width={105}
+                  height={140}
+                  style={{ width: '105px', height: '140px', objectFit: 'cover', borderRadius: '6px', flexShrink: 0 }}
+                />
+              )}
             </div>
 
             {/* Contact row */}
