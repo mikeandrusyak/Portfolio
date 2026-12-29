@@ -270,8 +270,8 @@ export default function Home() {
           >
             I specialize in data analysis, machine learning, and automation, 
             combining technical expertise with a problem-solving mindset. 
-            My work ranges from building CI/CD pipelines and optimizing cloud infrastructure
-            to designing data-driven tools that solve real-world challenges.
+            My recent work includes moving CI/CD from Jenkins to Azure DevOps, automating tests
+            on emulators and real hardware, and turning pipeline data into Power BI dashboards.
           </motion.p>
           <motion.p
             initial={{ opacity: 0, y: 20 }}

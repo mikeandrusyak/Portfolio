@@ -45,7 +45,7 @@ export default function CV() {
                 <p style={{ fontSize: '14px', color: ACCENT, fontWeight: 600, margin: '4px 0 12px' }}>
                   {cvConfig.title}
                 </p>
-                <p style={{ fontSize: '13px', color: '#444', lineHeight: 1.6, margin: 0, maxWidth: '420px' }}>
+                <p style={{ fontSize: '13px', color: '#444', lineHeight: 1.6, margin: 0, maxWidth: '560px' }}>
                   {cvConfig.summary}
                 </p>
               </div>
@@ -53,8 +53,6 @@ export default function CV() {
               {/* Right: QR codes */}
               <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start', flexShrink: 0 }}>
                 <QRCode value={cvConfig.contact.website} label="Website" size={60} />
-                <QRCode value={cvConfig.contact.githubUrl} label="GitHub" size={60} />
-                <QRCode value={cvConfig.contact.linkedinUrl} label="LinkedIn" size={60} />
               </div>
             </div>
 
@@ -73,34 +71,27 @@ export default function CV() {
 
           {/* ── Experience ──────────────────────────────────── */}
           <Section title="Experience">
-            {experience.map((exp, idx) => (
-              <div key={idx} className="cv-section" style={{ marginBottom: '10px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                  <div>
-                    <span style={{ fontWeight: 600, fontSize: '14px' }}>{exp.title}</span>
-                    <span style={{ color: '#555', fontSize: '13px' }}> @ {exp.company}</span>
+            {experience.map((exp, idx) => {
+              const bullets = cvConfig.achievements[exp.company] ?? exp.achievements;
+              return (
+                <div key={idx} className="cv-section" style={{ marginBottom: '10px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+                    <div>
+                      <span style={{ fontWeight: 600, fontSize: '14px' }}>{exp.title}</span>
+                      <span style={{ color: '#555', fontSize: '13px' }}> @ {exp.company}</span>
+                    </div>
+                    <span style={{ fontSize: '12px', color: '#888', whiteSpace: 'nowrap', marginLeft: '12px' }}>{exp.period}</span>
                   </div>
-                  <span style={{ fontSize: '12px', color: '#888', whiteSpace: 'nowrap', marginLeft: '12px' }}>{exp.period}</span>
-                </div>
-                <p style={{ fontSize: '12px', color: '#555', margin: '4px 0 6px', lineHeight: 1.5 }}>
-                  {exp.description}
-                </p>
-                {exp.achievements && exp.achievements.length > 0 && (
-                  <ul style={{ margin: '2px 0 4px', paddingLeft: '14px' }}>
-                    {exp.achievements.map((a, i) => (
-                      <li key={i} style={{ fontSize: '11px', color: '#444', lineHeight: 1.4, marginBottom: '1px' }}>
+                  <ul style={{ margin: '4px 0 0', paddingLeft: '16px', listStyleType: 'disc' }}>
+                    {bullets.map((a, i) => (
+                      <li key={i} style={{ fontSize: '12px', color: '#333', lineHeight: 1.45, marginBottom: '2px' }}>
                         {a}
                       </li>
                     ))}
                   </ul>
-                )}
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginTop: '6px' }}>
-                  {exp.skills.map((skill) => (
-                    <Tag key={skill}>{skill}</Tag>
-                  ))}
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </Section>
 
           <Divider />

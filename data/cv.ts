@@ -1,9 +1,9 @@
 export const cvConfig = {
   name: "Mykhailo Andrusiak",
-  title: "Data Science Student & DevOps Engineer",
+  title: "DevOps Engineer",
   location: "Wittnau, Switzerland",
   summary:
-    "Data Science student and practising DevOps engineer with hands-on experience in CI/CD automation, cloud infrastructure, and data analysis. Comfortable working across the full data lifecycle — from pipeline design to insight delivery. Portfolio and projects at mykhailo-andrusiak.vercel.app.",
+    "DevOps engineer with 3 years of CI/CD experience at ABB, currently studying Data Science at FHNW. Moved pull request pipelines and a release pipeline from Jenkins to Azure DevOps and automated testing on emulators and hardware.",
   contact: {
     email: "andrusyakmd@gmail.com",
     phone: "+41 79 527 52 47",
@@ -14,10 +14,23 @@ export const cvConfig = {
     linkedinLabel: "linkedin.com/in/qkw",
   },
   skills: [
-    { category: "DevOps", items: ["CI/CD", "Ansible", "Azure", "Jenkins", "Git", "Docker"] },
-    { category: "Data Science", items: ["Python", "R", "Data Analysis", "Visualization", "Machine Learning"] },
-    { category: "Tools", items: ["OpenCV", "Plotly", "Quarto", "GCP", "A/B Testing", "Data Pipelines"] },
+    { category: "CI/CD", items: ["Azure DevOps", "Azure VMSS", "Jenkins", "Ansible", "Test Automation", "Git", "Docker"] },
+    { category: "Code & Data", items: ["Python", "R", "Power BI", "Data Analysis", "Data Pipelines", "Machine Learning"] },
   ],
+  // Shorter bullet lists for the one-page CV, keyed by company.
+  // A company not listed here shows its achievements from data/experience.ts.
+  achievements: {
+    Alten: [
+      "Migrated pull request pipelines and a release pipeline from Jenkins to Azure DevOps, including setting up the agent infrastructure (VM Scale Sets, self-hosted agents); PR checks in Azure are now mandatory",
+      "Built a Python scheduler for PR builds with trigger control, cancellation, usage KPIs and retries for unstable failures",
+      "Developed a test launcher running emulator and hardware-in-the-loop tests in Jenkins and Azure pipelines",
+      "Created Power BI dashboards comparing Jenkins and Azure DevOps, plus error monitoring for CI/CD pipelines",
+      "Integrated caching into CI/CD pipelines, reducing build times by ~20% per build",
+    ],
+    "Retrostyle Games": [
+      "Analysed open data on the games and 2D/3D art market, identifying new markets for the company",
+    ],
+  } as Record<string, string[]>,
   education: [
     {
       degree: "BSc Data Science",
